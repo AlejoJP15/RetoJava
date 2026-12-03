@@ -85,12 +85,3 @@ GET /api/reportes?clienteId=2&fecha=2022-02-01,2022-02-28
     "Saldo Inicial": 100.00, "Estado": true, "Movimiento": 600.00, "Saldo Disponible": 700.00 }
 ]
 ```
-
-## Decisiones de diseño (para la entrevista)
-
-- **Retiro / Depósito**: el usuario puede enviar el valor con o sin signo; un `Retiro` siempre se guarda negativo y un `Deposito` positivo.
-- **Saldo**: la cuenta guarda `saldoInicial` (no cambia) y `saldoDisponible` (cambia con cada movimiento). Cada movimiento guarda el saldo resultante, así queda el historial.
-- **Eliminar/editar un movimiento** revierte su efecto en el saldo (y valida que no quede negativo).
-- **No se elimina** un cliente con cuentas ni una cuenta con movimientos: se recomienda desactivarlos (`estado=false`) para no perder historial.
-- **Errores**: todos tienen el mismo formato JSON gracias a `GlobalExceptionHandler`.
-- **@Transactional** en los servicios: si algo falla al registrar un movimiento, no queda el saldo a medias.
