@@ -1,4 +1,4 @@
-# Banco API - Prueba Técnica (perfil Junior)
+# Banco API - Prueba Técnica 
 
 API REST en **Java 17 + Spring Boot 3 + JPA + PostgreSQL**, desplegada con **Docker**.
 
